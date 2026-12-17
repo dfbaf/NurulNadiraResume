@@ -5,6 +5,22 @@
   var root = document.documentElement;
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ---------- Toast: create once, reuse ---------- */
+  var toast = document.createElement('div');
+  toast.id = 'toast';
+  toast.className = 'toast';
+  toast.setAttribute('role', 'status');
+  toast.setAttribute('aria-live', 'polite');
+  toast.setAttribute('aria-atomic', 'true');
+  document.body.appendChild(toast);
+
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(function () { toast.classList.remove('show'); }, 2200);
+  }
+
   /* ---------- Theme + circular reveal ---------- */
   var tb = $('#themeToggle');
   function setTheme(t, save) {
@@ -32,12 +48,19 @@
       setTheme(next, true);
     }
   });
-  // react to OS theme change only if user hasn't chosen
   var mq = matchMedia('(prefers-color-scheme: light)');
   mq.addEventListener && mq.addEventListener('change', function (e) {
     var saved; try { saved = localStorage.getItem('theme'); } catch (err) {}
     if (!saved) setTheme(e.matches ? 'light' : 'dark');
   });
+
+  /* ---------- Live "updated" status ---------- */
+  var status = $('.status');
+  if (status) {
+    var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var now = new Date();
+    status.innerHTML = '<span class="dot"></span>Open to Data &amp; BI roles · updated ' + months[now.getMonth()] + ' ' + now.getFullYear();
+  }
 
   /* ---------- Cursor dot + ring (fine pointer only) ---------- */
   var dot = $('#cursorDot'), ring = $('#cursorRing');
@@ -50,7 +73,7 @@
       ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px) translate(-50%,-50%)';
       requestAnimationFrame(loop);
     })();
-    $$('a, button, summary, .col, .card').forEach(function (el) {
+    $$('a, button, summary, .col, .card, .node circle').forEach(function (el) {
       el.addEventListener('mouseenter', function () { ring.classList.add('is-hover'); });
       el.addEventListener('mouseleave', function () { ring.classList.remove('is-hover'); });
     });
@@ -161,6 +184,66 @@
     iio.observe(impact);
   } else if (impact) impact.classList.add('in');
 
+  /* ---------- Scrollytelling timeline ---------- */
+  var timeline = $('#timeline'), tlFill = $('#tlFill');
+  if (timeline && tlFill) {
+    var tlEntries = $$('.tl-entry[data-tl]');
+    var updateRail = function () {
+      var r = timeline.getBoundingClientRect();
+      var mid = innerHeight / 2;
+      var p = (mid - r.top) / r.height;
+      var clamped = Math.max(0, Math.min(1, p));
+      tlFill.style.height = (clamped * 100) + '%';
+    };
+    addEventListener('scroll', updateRail, { passive: true });
+    addEventListener('resize', updateRail);
+    updateRail();
+
+    if ('IntersectionObserver' in window) {
+      var tlio = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { e.target.classList.toggle('in', e.isIntersecting); });
+      }, { rootMargin: '-15% 0px 120px 0px' });
+      tlEntries.forEach(function (el) { tlio.observe(el); });
+    } else {
+      tlEntries.forEach(function (el) { el.classList.add('in'); });
+    }
+  }
+
+  /* ---------- Skills constellation ---------- */
+  $$('.constellation').forEach(function (svg) {
+    var nodes = $$('.node', svg);
+    var edges = $$('.edge', svg);
+
+    function activate(id) {
+      svg.classList.add('hover');
+      var activeIds = {};
+      activeIds[id] = true;
+      edges.forEach(function (e) {
+        if (e.dataset.a === id || e.dataset.b === id) {
+          e.classList.add('active');
+          activeIds[e.dataset.a] = true;
+          activeIds[e.dataset.b] = true;
+        }
+      });
+      nodes.forEach(function (n) {
+        n.classList.toggle('active', !!activeIds[n.dataset.node]);
+      });
+    }
+    function deactivate() {
+      svg.classList.remove('hover');
+      nodes.forEach(function (n) { n.classList.remove('active'); });
+      edges.forEach(function (e) { e.classList.remove('active'); });
+    }
+
+    nodes.forEach(function (n) {
+      var target = n.querySelector('circle') || n;
+      n.addEventListener('mouseenter', function () { activate(n.dataset.node); });
+      target.addEventListener('focus', function () { activate(n.dataset.node); });
+      n.addEventListener('mouseleave', deactivate);
+      target.addEventListener('blur', deactivate);
+    });
+  });
+
   /* ---------- Nav highlight + scroll progress ring ---------- */
   var links = $$('.bar nav a');
   var ringFg = $('#ringFg');
@@ -173,24 +256,93 @@
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  /* wider trigger band (-30% / -40%) so adjacent sections overlap */
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         if (e.isIntersecting) links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
       });
-    }, { rootMargin: '-40% 0px -55% 0px' });
+    }, { rootMargin: '-30% 0px -40% 0px' });
     links.forEach(function (a) { var s = $(a.getAttribute('href')); if (s) io.observe(s); });
+  }
+
+  /* ---------- Section dots ---------- */
+  var dots = $('#dots');
+  if (dots) {
+    var dotLinks = $$('a', dots);
+    var updateDots = function () {
+      dots.classList.toggle('show', scrollY > innerHeight * 0.7);
+    };
+    addEventListener('scroll', updateDots, { passive: true });
+    updateDots();
+
+    if ('IntersectionObserver' in window) {
+      var dio = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting) {
+            dotLinks.forEach(function (a) {
+              a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id);
+            });
+          }
+        });
+      }, { rootMargin: '-30% 0px -40% 0px' });
+      dotLinks.forEach(function (a) {
+        var s = $(a.getAttribute('href'));
+        if (s) dio.observe(s);
+      });
+    }
+
+    addEventListener('scroll', function () {
+      if (scrollY < 200) {
+        dotLinks.forEach(function (a) {
+          a.classList.toggle('on', a.getAttribute('href') === '#top');
+        });
+      }
+    }, { passive: true });
+  }
+
+  /* ---------- Back to top ---------- */
+  var totop = $('#totop');
+  if (totop) {
+    var updateTotop = function () {
+      totop.classList.toggle('show', scrollY > innerHeight * 0.7);
+    };
+    addEventListener('scroll', updateTotop, { passive: true });
+    updateTotop();
+    totop.addEventListener('click', function () {
+      scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    });
+  }
+
+  /* ---------- Scroll reveal ---------- */
+  root.classList.add('js-reveal');
+  var reveals = $$('[data-reveal]');
+  if ('IntersectionObserver' in window && reveals.length) {
+    reveals.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < innerHeight + 200 && r.bottom > -200) el.classList.add('in');
+    });
+    var rio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); }
+      });
+    }, { threshold: 0, rootMargin: '0px 0px 200px 0px' });
+    reveals.forEach(function (el) { rio.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('in'); });
   }
 
   /* ---------- Copy email ---------- */
   var cb = $('#copyEmail');
   if (cb) {
-    var lab = $('span', cb), orig = lab.textContent;
     cb.addEventListener('click', function () {
       var em = cb.getAttribute('data-email');
-      var done = function (ok) { lab.textContent = ok ? 'Copied ✓' : em; setTimeout(function () { lab.textContent = orig; }, 2000); };
-      if (navigator.clipboard) navigator.clipboard.writeText(em).then(function () { done(true); }, function () { done(false); });
-      else done(false);
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(em).then(function () { showToast('Email copied ✓'); },
+                                                function () { showToast(em); });
+      } else {
+        showToast(em);
+      }
     });
   }
 
@@ -203,7 +355,8 @@
     { id: 'impact', label: 'Impact case study', hint: '4h → 10m' },
     { id: 'leadership', label: 'Leadership', hint: 'Next step' },
     { id: 'work', label: 'Selected work', hint: 'Projects' },
-    { id: 'experience', label: 'Experience', hint: 'SAINS' },
+    { id: 'experience', label: 'Experience', hint: 'Timeline' },
+    { id: 'stack', label: 'The stack, connected', hint: 'Skills network' },
     { id: 'skills', label: 'Skills', hint: 'SQL · Excel · BI · Python' },
     { id: 'education', label: 'Education', hint: 'UiTM' },
     { id: 'contact', label: 'Contact', hint: 'Email · LinkedIn · Phone' }
@@ -255,13 +408,42 @@
     });
   }
 
+  /* ---------- Case study modal ---------- */
+  var caseModal = $('#caseStudy'), caseBtn = $('#caseStudyBtn');
+  function openCase() {
+    if (!caseModal) return;
+    caseModal.hidden = false;
+    document.body.classList.add('modal-open');
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { caseModal.classList.add('in'); });
+    });
+    var firstClose = caseModal.querySelector('[data-close-modal]');
+    if (firstClose) setTimeout(function () { firstClose.focus(); }, 50);
+  }
+  function closeCase() {
+    if (!caseModal) return;
+    caseModal.hidden = true;
+    caseModal.classList.remove('in');
+    document.body.classList.remove('modal-open');
+    if (caseBtn) caseBtn.focus();
+  }
+  if (caseModal && caseBtn) {
+    caseBtn.addEventListener('click', openCase);
+    $$('[data-close-modal]').forEach(function (el) { el.addEventListener('click', closeCase); });
+    addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !caseModal.hidden) {
+        var cmdOpen = $('#cmd') && !$('#cmd').hidden;
+        var chatOpen = $('#chat') && !$('#chat').hidden;
+        if (!cmdOpen && !chatOpen) closeCase();
+      }
+    });
+  }
+
   /* ---------- Demo AI chat (static, scripted) ---------- */
   var chat = $('#chat'), chatFab = $('#chatFab'), chatClose = $('#chatClose'),
       chatLog = $('#chatLog'), chatForm = $('#chatForm'), chatText = $('#chatText'),
       chatSuggest = $('#chatSuggest'), chatTip = $('#chatTip'), chatTipClose = $('#chatTipClose');
 
-  // Pre-written answers. Honest, resume-only, no live model.
-  // Each entry: { html, source }
   var ANSWERS = {
     sql: {
       html: 'Nadira has <b>advanced SQL</b> — 7+ years. She managed <b>millions of billing transaction records</b> across Negeri Sembilan, integrated SQL with Excel, restructured tables for faster retrieval, and built the SQL views behind Power BI dashboards.',
@@ -349,10 +531,9 @@
 
   function botReply(key) {
     var entry = ANSWERS[key] || ANSWERS.fallback;
-    var typing = addMsg('bot', '<span class="typing" aria-label="Typing"><i></i><i></i><i></i></span>');
+    var typing = addMsg('bot', '<span class="typing" role="status" aria-label="Typing"><i></i><i></i><i></i></span>');
     var delay = reduced ? 120 : 650 + Math.random() * 400;
     setTimeout(function () {
-      typing.classList.remove('typing-wrap');
       if (reduced) {
         typing.innerHTML = entry.html + '<p class="src">' + entry.src + '</p>';
         scrollChat();
@@ -414,10 +595,14 @@
     });
 
     addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !chat.hidden && ($('#cmd') && $('#cmd').hidden)) closeChat();
+      if (e.key === 'Escape' && !chat.hidden) {
+        var cmdOpen = $('#cmd') && !$('#cmd').hidden;
+        var modalOpen = $('#caseStudy') && !$('#caseStudy').hidden;
+        if (!cmdOpen && !modalOpen) closeChat();
+      }
     });
 
-    /* Onboarding tip: appears once per session after a short idle, disappears on open/hover/click. */
+    /* Onboarding tip: appears once per session after a short idle. */
     if (chatTip && chatTipClose && !reduced) {
       var tipSeen = false;
       try { tipSeen = sessionStorage.getItem('chatTipSeen') === '1'; } catch (err) {}
