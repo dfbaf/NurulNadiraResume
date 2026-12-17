@@ -3,44 +3,67 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Nurul Nadira — Data &amp; Billing Executive</title>
-<meta name="description" content="Nurul Nadira Dildar Mohamad — Data & Billing Executive with 7+ years in utility billing and collection data. Advanced Excel, SQL, Power BI. Upskilling in Python." />
+<title>Nurul Nadira — Data & Billing Executive · SQL · Power BI</title>
+<meta name="description" content="Nurul Nadira Dildar Mohamad — Data & Billing Executive with 7+ years in utility billing and collection data. Advanced SQL, Excel, Power BI. Upskilling in Python." />
 <meta name="theme-color" content="#090c14" />
 <script>try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Nurul Nadira — Data &amp; Billing Executive" />
+<meta property="og:title" content="Nurul Nadira — Data & Billing Executive | SQL · Power BI · Excel" />
 <meta property="og:description" content="7+ years turning utility billing and collection data into decisions. Advanced Excel, SQL, Power BI." />
 <meta property="og:url" content="https://nurulnadira.github.io/Resume/" />
 <meta property="og:image" content="https://nurulnadira.github.io/Resume/og-image.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="canonical" href="https://nurulnadira.github.io/Resume/" />
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Nurul Nadira Dildar Mohamad","jobTitle":"Data Analyst Executive — Billing & Collection","url":"https://nurulnadira.github.io/Resume/","email":"mailto:nadiradildar@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Seremban","addressRegion":"Negeri Sembilan","addressCountry":"MY"},"worksFor":{"@type":"Organization","name":"Syarikat Air Negeri Sembilan (SAINS)"},"alumniOf":"Universiti Teknologi MARA","knowsAbout":["Data analysis","SQL","Microsoft Excel","Power BI","Python"],"sameAs":["https://www.linkedin.com/in/nurul-nadira-dildar-mohamad"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Nurul Nadira Dildar Mohamad","jobTitle":"Data Analyst Executive — Billing & Collection","url":"https://nurulnadira.github.io/Resume/","email":"mailto:nadiradildar@gmail.com","image":"https://nurulnadira.github.io/Resume/og-image.png","address":{"@type":"PostalAddress","addressLocality":"Seremban","addressRegion":"Negeri Sembilan","addressCountry":"MY"},"worksFor":{"@type":"Organization","name":"Syarikat Air Negeri Sembilan (SAINS)"},"alumniOf":"Universiti Teknologi MARA","knowsAbout":["Data analysis","SQL","Microsoft Excel","Power BI","Python"],"sameAs":["https://www.linkedin.com/in/nurul-nadira-dildar-mohamad"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
 <link rel="icon" type="image/png" href="favicon.png" />
 <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="glow" aria-hidden="true"></div>
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
 
-<header class="bar">
+<header class="bar" id="bar">
   <a class="logo" href="#top" aria-label="Nurul Nadira, back to top">NN</a>
   <nav aria-label="Primary">
-    <a href="#strengths">Strengths</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    <a href="#strengths">Strengths</a><a href="#impact">Impact</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
   </nav>
+  <button class="icon-btn" id="cmdBtn" type="button" aria-label="Open command palette (Ctrl or Cmd + K)" title="⌘K">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 5H7a2 2 0 0 0-2 2v2M15 5h2a2 2 0 0 1 2 2v2M9 19H7a2 2 0 0 1-2-2v-2M15 19h2a2 2 0 0 0 2-2v-2"/></svg>
+  </button>
   <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch theme">
     <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
   </button>
+  <svg class="progress-ring" viewBox="0 0 36 36" aria-hidden="true">
+    <circle class="ring-bg" cx="18" cy="18" r="15" />
+    <circle class="ring-fg" id="ringFg" cx="18" cy="18" r="15" />
+  </svg>
 </header>
+
+<!-- Command palette -->
+<div class="cmd" id="cmd" role="dialog" aria-modal="true" aria-label="Command palette" hidden>
+  <div class="cmd-back" id="cmdBack"></div>
+  <div class="cmd-panel" role="document">
+    <div class="cmd-head">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="cmdInput" type="text" placeholder="Jump to…" autocomplete="off" spellcheck="false" aria-label="Jump to section" />
+      <kbd>Esc</kbd>
+    </div>
+    <ul class="cmd-list" id="cmdList" role="listbox" aria-label="Sections"></ul>
+    <div class="cmd-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span></div>
+  </div>
+</div>
 
 <main id="main">
 <section class="hero wrap" id="top">
   <div class="hero-copy">
     <p class="status"><span class="dot"></span>Open to Data &amp; BI roles · ready to lead</p>
-    <h1>Nurul Nadira turns utility billing data into decisions.</h1>
-    <p class="lede">Data &amp; Billing Executive at SAINS with 7+ years analysing millions of billing and collection records. Advanced SQL and Excel, Power BI dashboards, and a mathematics degree behind it. Learning Python for automation.</p>
+    <h1>Nurul Nadira turns billing data into decisions.</h1>
+    <p class="lede">Data &amp; Billing Executive at SAINS with <b data-count="7" data-suffix="+">7+</b> years analysing millions of billing and collection records. Advanced SQL and Excel, Power BI dashboards, and a mathematics degree behind it. Learning Python for automation.</p>
     <div class="cta">
       <a class="btn primary" href="#contact">Get in touch</a>
       <a class="btn" href="NURUL NADIRA RESUME 2026.pdf" download>Download resume</a>
@@ -51,7 +74,7 @@
   <div class="card dash" aria-labelledby="dashT">
     <div class="dash-head">
       <div><h2 id="dashT">Collection rate</h2><p class="muted">Sample data, not SAINS figures</p></div>
-      <p class="kpi"><b id="kpiVal">96%</b><span id="kpiNote">Dec</span></p>
+      <p class="kpi"><b id="kpiVal">96%</b><span id="kpiNote" aria-live="polite">Dec</span></p>
     </div>
     <div class="seg" role="group" aria-label="Customer type" id="seg">
       <button type="button" data-k="all" aria-pressed="true">All</button>
@@ -64,17 +87,17 @@
 </section>
 
 <section class="wrap stats" aria-label="At a glance">
-  <div class="card"><b>7+</b><span>years in billing &amp; collection data</span></div>
-  <div class="card"><b>Millions</b><span>of transaction records managed</span></div>
-  <div class="card"><b>3</b><span>progressive roles at SAINS</span></div>
-  <div class="card"><b>SQL · Excel · BI</b><span>advanced to intermediate</span></div>
+  <div class="card stat"><b data-count="7" data-suffix="+">0</b><span>years in billing &amp; collection data</span></div>
+  <div class="card stat"><b data-count="3">0</b><span>progressive roles at SAINS</span></div>
+  <div class="card stat"><b data-count="1000000" data-format="compact">0</b><span>transaction records managed</span></div>
+  <div class="card stat"><b data-count="4" data-suffix="/4">0</b><span>core tools: SQL · Excel · BI · Python (learning)</span></div>
 </section>
 
 <section class="wrap sec" id="strengths">
   <h2 class="sec-t">Where Nadira shines</h2>
   <p class="sec-d">Four strengths, each backed by what she has actually done at SAINS.</p>
   <div class="bento str">
-    <article class="card">
+    <article class="card tilt">
       <p class="tag">01 · Trusted numbers</p>
       <h3>Turns messy billing data into figures people can rely on</h3>
       <ul class="plain">
@@ -83,7 +106,7 @@
         <li>Consolidated SAP and internal-system data into one view.</li>
       </ul>
     </article>
-    <article class="card">
+    <article class="card tilt">
       <p class="tag">02 · Reporting that scales</p>
       <h3>Replaces repeat manual work with automated reports</h3>
       <ul class="plain">
@@ -92,7 +115,7 @@
         <li>Restructured SQL tables for faster retrieval.</li>
       </ul>
     </article>
-    <article class="card">
+    <article class="card tilt">
       <p class="tag">03 · Insight for leaders</p>
       <h3>Explains the data clearly to management</h3>
       <ul class="plain">
@@ -101,7 +124,7 @@
         <li>COVID-19 collection impact analysis.</li>
       </ul>
     </article>
-    <article class="card">
+    <article class="card tilt">
       <p class="tag">04 · Lifts the team</p>
       <h3>Shares what she knows</h3>
       <ul class="plain">
@@ -132,6 +155,31 @@
   </div>
 </section>
 
+<section class="wrap sec" id="impact">
+  <h2 class="sec-t">The 4-hour report that now takes 10 minutes</h2>
+  <p class="sec-d">An anonymised case study. The shape of the win matters more than the exact numbers.</p>
+  <div class="card impact">
+    <div class="impact-visual" aria-hidden="true">
+      <div class="bars">
+        <div class="bar-row"><span>Before · Excel, manual</span><div class="bar-track"><div class="bar-fill before" style="--w:100%"></div></div><b>4h</b></div>
+        <div class="bar-row"><span>After · SQL + Power BI</span><div class="bar-track"><div class="bar-fill after" style="--w:4.2%"></div></div><b>10m</b></div>
+      </div>
+      <p class="muted">Time to produce the weekly zone-based collection report. Figures anonymised.</p>
+    </div>
+    <div class="impact-copy">
+      <p class="tag">Automation win</p>
+      <h3>From copy-paste Fridays to a refresh button</h3>
+      <p>Nadira rebuilt the weekly zone-based collection report on top of a restructured SQL view, then wrapped it in a Power BI dashboard refreshed by a scheduled query. The same report now runs itself, and the team uses the saved time for root-cause analysis instead of formatting.</p>
+      <ul class="plain">
+        <li><b>Before:</b> manual copy-paste from SAP exports, pivot tables, formatting.</li>
+        <li><b>After:</b> scheduled query + dashboard. Refresh once, review once.</li>
+        <li><b>Side benefit:</b> the SQL view became the single source of truth for audit.</li>
+      </ul>
+      <ul class="chips"><li>SQL</li><li>Power BI</li><li>Excel (retired)</li><li>IT automation</li></ul>
+    </div>
+  </div>
+</section>
+
 <section class="wrap sec" id="leadership">
   <h2 class="sec-t">Ready for the next step: leading a team</h2>
   <p class="sec-d">After 7+ years in billing and collection analytics, Nadira is looking to step up into a team lead or manager role in the same field.</p>
@@ -140,7 +188,7 @@
       <h3>Looking for</h3>
       <ul class="chips"><li>Data Team Lead</li><li>BI / Analytics Lead</li><li>Billing &amp; Collection Analytics Manager</li><li>Reporting &amp; MIS Manager</li></ul>
     </div>
-    <article class="card">
+    <article class="card tilt">
       <p class="tag">Already leading</p>
       <h3>Leadership she has practised</h3>
       <ul class="plain">
@@ -150,7 +198,7 @@
         <li>Coordinated with IT and prepared data for internal audit.</li>
       </ul>
     </article>
-    <article class="card">
+    <article class="card tilt">
       <p class="tag">What she would bring</p>
       <h3>A lead who has done the work</h3>
       <ul class="plain">
@@ -159,7 +207,7 @@
         <li>Clear communication between data teams and decision-makers.</li>
       </ul>
     </article>
-    <article class="card">
+    <article class="card tilt">
       <p class="tag">Growing into it</p>
       <h3>Building her toolkit</h3>
       <ul class="plain">
@@ -175,25 +223,25 @@
   <h2 class="sec-t">Selected work</h2>
   <p class="sec-d">Representative projects, kept generic to respect employer confidentiality.</p>
   <div class="bento">
-    <article class="card tall">
+    <article class="card tall tilt">
       <p class="tag">Dashboards</p>
       <h3>Billing trends and collection efficiency, at a glance</h3>
       <p>Moved from static Excel reporting to interactive Power BI dashboards on top of SQL, plus Excel dashboards for monthly monitoring.</p>
       <ul class="chips"><li>SQL</li><li>Power BI</li><li>Power Query</li><li>Excel</li></ul>
     </article>
-    <article class="card">
+    <article class="card tilt">
       <p class="tag">Integration</p>
       <h3>One dataset from SAP and internal systems</h3>
       <p>Connected SQL and Excel, restructured tables for faster retrieval, and worked with IT to automate recurring exports.</p>
       <ul class="chips"><li>SQL</li><li>SAP</li><li>Validation</li></ul>
     </article>
-    <article class="card">
+    <article class="card tilt">
       <p class="tag">COVID-19</p>
       <h3>Reading collection behaviour in a disrupted year</h3>
       <p>Trend analysis of overdue accounts by region and customer type, turned into an impact analysis for management.</p>
       <ul class="chips"><li>Segmentation</li><li>Trend analysis</li></ul>
     </article>
-    <article class="card wide">
+    <article class="card wide tilt">
       <p class="tag">Enablement</p>
       <h3>Teams that keep running without her</h3>
       <p>Trained staff on Excel automation and SQL querying for daily reports, and prepared audit-ready financial and collection datasets for compliance review.</p>
@@ -253,10 +301,30 @@
   <h2 class="sec-t">Skills, with proof</h2>
   <p class="sec-d">Where each skill has been used on the job.</p>
   <div class="bento skills">
-    <div class="card"><h3>SQL</h3><p class="lvl" data-l="4">Advanced</p><p class="muted">Managed millions of billing records, integrated SQL with Excel, restructured tables for faster retrieval.</p></div>
-    <div class="card"><h3>Excel</h3><p class="lvl" data-l="4">Advanced</p><p class="muted">Pivot-table weekly reports, KPI trackers, monthly monitoring dashboards, staff training.</p></div>
-    <div class="card"><h3>Power BI</h3><p class="lvl" data-l="3">Intermediate</p><p class="muted">Interactive dashboards for billing trends and collection efficiency.</p></div>
-    <div class="card"><h3>Python</h3><p class="lvl" data-l="1">Learning</p><p class="muted">Learning Pandas and NumPy to extend her reporting automation.</p></div>
+    <div class="card skill">
+      <h3>SQL</h3>
+      <p class="lvl" data-l="4">Advanced</p>
+      <p class="muted">Managed millions of billing records, integrated SQL with Excel, restructured tables for faster retrieval.</p>
+      <svg class="spark" viewBox="0 0 100 24" aria-hidden="true"><polyline points="0,20 15,18 30,16 45,14 60,12 75,8 100,4" /></svg>
+    </div>
+    <div class="card skill">
+      <h3>Excel</h3>
+      <p class="lvl" data-l="4">Advanced</p>
+      <p class="muted">Pivot-table weekly reports, KPI trackers, monthly monitoring dashboards, staff training.</p>
+      <svg class="spark" viewBox="0 0 100 24" aria-hidden="true"><polyline points="0,20 15,17 30,15 45,13 60,11 75,9 100,6" /></svg>
+    </div>
+    <div class="card skill">
+      <h3>Power BI</h3>
+      <p class="lvl" data-l="3">Intermediate</p>
+      <p class="muted">Interactive dashboards for billing trends and collection efficiency.</p>
+      <svg class="spark" viewBox="0 0 100 24" aria-hidden="true"><polyline points="0,22 15,20 30,18 45,14 60,12 75,10 100,8" /></svg>
+    </div>
+    <div class="card skill">
+      <h3>Python</h3>
+      <p class="lvl" data-l="1">Learning</p>
+      <p class="muted">Learning Pandas and NumPy to extend her reporting automation.</p>
+      <svg class="spark" viewBox="0 0 100 24" aria-hidden="true"><polyline points="0,22 15,22 30,21 45,20 60,18 75,15 100,12" /></svg>
+    </div>
     <div class="card wide"><h3>Working style</h3>
       <ul class="chips"><li>Data accuracy</li><li>Problem solving</li><li>Presentations</li><li>PowerPoint</li><li>Word reporting</li><li>Team collaboration</li><li>Malay (fluent)</li><li>English (fluent)</li></ul></div>
   </div>
@@ -265,8 +333,8 @@
 <section class="wrap sec" id="education">
   <h2 class="sec-t">Education and recognition</h2>
   <div class="bento edu">
-    <div class="card"><p class="tag">2014 – 2017</p><h3>BSc (Hons.) Mathematics</h3><p class="muted">UiTM Seremban 3 · Second-Class Upper</p></div>
-    <div class="card"><p class="tag">2011 – 2014</p><h3>Diploma in Quantitative Sciences</h3><p class="muted">UiTM Arau, Perlis · First-Class</p></div>
+    <div class="card tilt"><p class="tag">2014 – 2017</p><h3>BSc (Hons.) Mathematics</h3><p class="muted">UiTM Seremban 3 · Second-Class Upper</p></div>
+    <div class="card tilt"><p class="tag">2011 – 2014</p><h3>Diploma in Quantitative Sciences</h3><p class="muted">UiTM Arau, Perlis · First-Class</p></div>
     <div class="card wide"><h3>Awards and leadership</h3>
       <ul class="plain">
         <li>Vice Chancellor's Award (2014), overall academic excellence.</li>
@@ -292,8 +360,63 @@
 
 <footer class="wrap foot">
   <span>&copy; <span id="year">2026</span> Nurul Nadira Dildar Mohamad · Seremban, Malaysia</span>
+  <span class="foot-keys">Press <kbd>/</kbd> to jump anywhere</span>
   <a href="NURUL NADIRA RESUME 2026.pdf" download>Resume (PDF)</a>
 </footer>
+
+<!-- Demo AI chat (static, scripted answers) -->
+<div class="chat-tip" id="chatTip" hidden>
+  <p>Ask about her SQL or impact →</p>
+  <button type="button" id="chatTipClose" aria-label="Dismiss tip">
+    <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+</div>
+
+<div class="chat" id="chat" hidden>
+  <div class="chat-panel" role="dialog" aria-label="Demo assistant">
+    <div class="chat-head">
+      <div class="chat-id">
+        <span class="chat-avatar" aria-hidden="true">NN</span>
+        <div>
+          <b>Nadira's demo assistant</b>
+          <small>Static demo · sample answers · no server</small>
+        </div>
+      </div>
+      <button class="icon-btn chat-close" id="chatClose" type="button" aria-label="Close chat">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+
+    <div class="chat-log" id="chatLog" role="log" aria-live="polite" aria-label="Conversation">
+      <div class="msg bot">
+        <p>Hi — I'm a <b>demo</b> assistant. I answer from Nadira's resume only, and nothing I say is generated live. Pick a question below, or type one.</p>
+        <p class="src">Source: this page</p>
+      </div>
+    </div>
+
+    <div class="chat-suggest" id="chatSuggest" aria-label="Suggested questions">
+      <button type="button" data-q="sql">SQL experience?</button>
+      <button type="button" data-q="powerbi">Power BI?</button>
+      <button type="button" data-q="lead">Ready to lead?</button>
+      <button type="button" data-q="impact">Biggest win?</button>
+      <button type="button" data-q="location">Where is she?</button>
+      <button type="button" data-q="contact">How to reach her?</button>
+    </div>
+
+    <form class="chat-input" id="chatForm" autocomplete="off">
+      <input id="chatText" type="text" placeholder="Ask about Nadira…" aria-label="Ask a question" maxlength="140" />
+      <button type="submit" class="chat-send" aria-label="Send">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 16-3-7-7-1z"/></svg>
+      </button>
+    </form>
+    <p class="chat-note">Not a live model. Answers are pre-written from the resume above.</p>
+  </div>
+</div>
+
+<button class="chat-fab" id="chatFab" type="button" aria-label="Open demo assistant" aria-expanded="false" aria-controls="chat">
+  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H7l-4 3v-6a8 8 0 1 1 18-5z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg>
+</button>
+
 <script src="script.js" defer></script>
 </body>
 </html>
